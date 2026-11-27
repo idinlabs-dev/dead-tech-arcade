@@ -1,0 +1,308 @@
+/* Dead Tech Arcade — palet horor-neon, SATU tempat: :root. Jangan hardcode warna lain di komponen. */
+:root {
+  --bg: #0a0614;
+  --bg-2: #160b2e;
+  --panel: rgba(22, 11, 46, 0.88);
+  --panel-border: #3d2a6b;
+  --neon-green: #39ff6a;
+  --neon-green-dim: #1d9e42;
+  --neon-orange: #ff7a1a;
+  --neon-pink: #ff2e88;
+  --bone: #e8e0c8;
+  --muted: #9a8fc0;
+  --text: #f2ecff;
+  --danger: #ff3355;
+  --shadow-neon: 0 0 18px rgba(57, 255, 106, 0.45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  -webkit-user-select: none; user-select: none;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(61, 42, 107, 0.5), transparent 60%),
+    var(--bg);
+}
+#app { position: fixed; inset: 0; display: flex; align-items: stretch; justify-content: center; }
+
+/* ---------- Kabinet arcade (Aragon #2) ---------- */
+#cabinet {
+  width: min(1180px, 100%); height: 100dvh;
+  display: flex; flex-direction: column; gap: 8px; padding: 10px 12px;
+}
+#marquee {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 8px 12px; border: 1px solid var(--panel-border); border-radius: 12px;
+  background: linear-gradient(180deg, #1d0f3d, #12081f);
+  box-shadow: 0 0 24px rgba(57, 255, 106, 0.18), inset 0 0 30px rgba(255, 46, 136, 0.08);
+  flex: none;
+}
+.mq-title {
+  font-weight: 900; letter-spacing: 4px; font-size: 24px; color: var(--neon-green);
+  text-shadow: 2px 0 rgba(255, 0, 80, 0.55), -2px 0 rgba(0, 255, 255, 0.55), 0 0 18px rgba(57, 255, 106, 0.7);
+}
+.mq-sub { font-size: 11px; letter-spacing: 3px; color: var(--neon-orange); }
+.mq-skull { font-size: 20px; filter: drop-shadow(0 0 10px rgba(255, 122, 26, 0.8)); }
+#screen {
+  position: relative; flex: 1; min-height: 0; overflow: hidden;
+  border: 3px solid var(--panel-border); border-radius: 16px;
+  background: #000;
+  box-shadow: 0 0 0 2px rgba(57, 255, 106, 0.15), 0 0 44px rgba(57, 255, 106, 0.22), inset 0 0 60px rgba(0, 0, 0, 0.8);
+}
+#scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; }
+#deck {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 8px 14px; border: 1px solid var(--panel-border); border-radius: 10px;
+  background: #12081f; font-size: 12px; letter-spacing: 2px; color: var(--muted);
+}
+#deck .coin { color: var(--bone); }
+#deck .insert { color: var(--neon-orange); font-weight: 800; animation: blink 1.1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.15; } }
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(10, 6, 20, 0.92), rgba(10, 6, 20, 0));
+  pointer-events: none; z-index: 5;
+}
+#hud .brand {
+  font-weight: 900; letter-spacing: 2px; font-size: 20px;
+  color: var(--neon-green); text-shadow: 0 0 14px rgba(57, 255, 106, 0.7);
+  white-space: nowrap;
+}
+#hud .brand span { color: var(--neon-orange); text-shadow: 0 0 14px rgba(255, 122, 26, 0.7); }
+#hud .stats { display: flex; gap: 14px; flex: 1; justify-content: center; }
+#hud .stat { text-align: center; min-width: 64px; }
+#hud .stat label { display: block; font-size: 10px; letter-spacing: 2px; color: var(--muted); }
+#hud .stat b { font-size: 22px; color: var(--bone); font-variant-numeric: tabular-nums; }
+#hud .stat.fps b { color: var(--neon-green); font-size: 16px; }
+#hud .hud-btns { display: flex; gap: 8px; pointer-events: auto; }
+
+/* ---------- Tombol ---------- */
+.btn {
+  font: inherit; font-weight: 700; letter-spacing: 1px;
+  color: var(--bg); background: var(--neon-green);
+  border: none; border-radius: 10px; padding: 10px 18px; cursor: pointer;
+  box-shadow: var(--shadow-neon);
+  transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 0 26px rgba(57, 255, 106, 0.7); }
+.btn:active { transform: translateY(1px) scale(0.98); }
+.btn.small { padding: 7px 12px; font-size: 13px; border-radius: 8px; background: var(--bg-2); color: var(--neon-green); border: 1px solid var(--panel-border); box-shadow: none; }
+.btn.small:hover { border-color: var(--neon-green); }
+.btn.small.off { color: var(--muted); text-decoration: line-through; }
+.btn.big { font-size: 20px; padding: 14px 34px; border-radius: 12px; background: var(--neon-orange); color: #1a0b00; box-shadow: 0 0 22px rgba(255, 122, 26, 0.55); }
+.btn.big:hover { box-shadow: 0 0 32px rgba(255, 122, 26, 0.85); }
+.btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--panel-border); box-shadow: none; }
+
+/* ---------- Overlay / panel ---------- */
+.overlay {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; align-items: flex-start; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(10, 6, 20, 0.45), rgba(10, 6, 20, 0.88));
+  padding: 16px; overflow-y: auto;
+}
+.overlay.hidden { display: none; }
+.panel {
+  margin: auto;
+  width: min(520px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px; padding: 26px 28px;
+  text-align: center;
+  box-shadow: 0 0 0 1px rgba(57, 255, 106, 0.12), 0 24px 70px rgba(0, 0, 0, 0.6);
+  animation: panel-in 0.25s ease;
+}
+.panel.small { width: min(380px, 100%); }
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+.panel .pumpkin { font-size: 44px; filter: drop-shadow(0 0 16px rgba(255, 122, 26, 0.8)); }
+.panel h1 {
+  font-size: 42px; line-height: 1.02; letter-spacing: 3px; font-weight: 900;
+  color: var(--neon-green); text-shadow: 0 0 22px rgba(57, 255, 106, 0.6);
+  margin: 6px 0 10px;
+}
+.panel h1 span { color: var(--neon-orange); text-shadow: 0 0 22px rgba(255, 122, 26, 0.6); }
+.panel h1.dead { color: var(--danger); text-shadow: 0 0 22px rgba(255, 51, 85, 0.7); }
+.tagline { color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+.controls { margin: 18px 0 6px; color: var(--muted); font-size: 13.5px; line-height: 2; }
+.controls kbd {
+  background: var(--bg); border: 1px solid var(--panel-border); border-bottom-width: 3px;
+  border-radius: 6px; padding: 2px 7px; font-family: inherit; color: var(--bone);
+}
+.board { margin: 16px 0; text-align: left; }
+.board h2 { font-size: 13px; letter-spacing: 2px; color: var(--neon-orange); margin-bottom: 8px; text-align: center; }
+.board ol { list-style: none; }
+.board li {
+  display: flex; justify-content: space-between; gap: 8px;
+  padding: 7px 12px; border-radius: 8px; font-size: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.board li:nth-child(odd) { background: rgba(57, 255, 106, 0.06); }
+.board li.empty { color: var(--muted); justify-content: center; }
+.board li .nm { color: var(--bone); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board li .sc { color: var(--neon-green); font-weight: 800; font-variant-numeric: tabular-nums; }
+.final-score { font-size: 15px; letter-spacing: 2px; color: var(--muted); margin: 4px 0 2px; }
+.final-score b { display: block; font-size: 52px; color: var(--neon-orange); text-shadow: 0 0 24px rgba(255, 122, 26, 0.6); line-height: 1.1; }
+.final-sub { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+.save-row { display: flex; gap: 8px; margin-bottom: 6px; }
+.save-row input {
+  flex: 1; font: inherit; padding: 10px 12px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--panel-border); color: var(--text);
+  text-transform: uppercase; letter-spacing: 1px; min-width: 0;
+}
+.save-row input:focus { outline: none; border-color: var(--neon-green); }
+.foot { margin-top: 14px; font-size: 11.5px; color: var(--muted); letter-spacing: 0.5px; }
+
+/* ---------- D-pad ---------- */
+#dpad {
+  position: absolute; right: 16px; bottom: 16px; z-index: 6;
+  display: none; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); gap: 6px;
+}
+#dpad button {
+  font: inherit; font-size: 20px; color: var(--neon-green);
+  background: rgba(22, 11, 46, 0.8); border: 1px solid var(--panel-border); border-radius: 12px;
+  cursor: pointer; touch-action: none;
+}
+#dpad button:active { background: var(--neon-green); color: var(--bg); }
+#dpad [data-dir="up"] { grid-area: 1 / 2; }
+#dpad [data-dir="left"] { grid-area: 2 / 1; }
+#dpad [data-dir="down"] { grid-area: 2 / 2; }
+#dpad [data-dir="right"] { grid-area: 2 / 3; }
+
+/* ---------- Toast & error ---------- */
+#toast {
+  position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%);
+  background: var(--panel); border: 1px solid var(--neon-green); color: var(--neon-green);
+  padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 8; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#err {
+  position: absolute; left: 12px; bottom: 12px; z-index: 20; max-width: 70vw;
+  background: #3a0a14; border: 1px solid var(--danger); color: #ffb3c0;
+  padding: 10px 14px; border-radius: 10px; font: 12px monospace; white-space: pre-wrap;
+}
+#err.hidden { display: none; }
+
+/* ---------- Responsif: 390 / 768 / 1440 ---------- */
+@media (max-width: 768px) {
+  #hud { gap: 8px; padding: 8px 10px; flex-wrap: wrap; }
+  #hud .brand { font-size: 15px; }
+  #hud .stats { gap: 8px; order: 3; flex-basis: 100%; justify-content: space-around; }
+  #hud .stat { min-width: 52px; }
+  #hud .stat b { font-size: 18px; }
+  #hud .hud-btns { margin-left: auto; }
+  #dpad { display: grid; }
+  .panel { padding: 20px 16px; }
+  .panel h1 { font-size: 32px; }
+  .btn.big { font-size: 17px; padding: 12px 26px; }
+  #toast { bottom: 190px; }
+}
+@media (max-width: 390px) {
+  #hud .stat.fps { display: none; }
+  #hud .brand { font-size: 13px; letter-spacing: 1px; }
+  .btn.small { padding: 6px 8px; font-size: 12px; }
+  .panel h1 { font-size: 27px; }
+  #dpad { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); right: 10px; bottom: 10px; }
+  .save-row { flex-direction: column; }
+}
+@media (min-width: 1440px) {
+  .panel { width: 560px; }
+  .panel h1 { font-size: 48px; }
+}
+
+/* ---------- Overlay CRT (Aragon #2) ---------- */
+#crt { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+#crt .crt-scanlines {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+}
+#crt .crt-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.62) 100%);
+}
+#crt .crt-scanbar {
+  position: absolute; left: 0; right: 0; height: 90px; top: -10%;
+  background: linear-gradient(180deg, transparent, rgba(57, 255, 106, 0.07), transparent);
+  animation: scanmove 7s linear infinite;
+}
+@keyframes scanmove { to { top: 110%; } }
+#crt .crt-flicker {
+  position: absolute; inset: 0; background: rgba(140, 255, 180, 0.03);
+  animation: flicker 4s steps(12) infinite;
+}
+@keyframes flicker { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } 70% { opacity: 0.2; } }
+#flash { position: absolute; inset: 0; z-index: 4; background: #fff; opacity: 0; pointer-events: none; }
+
+/* ---------- Banner kutukan (Aragon #4) ---------- */
+#curse-banner {
+  position: absolute; top: 64px; left: 50%; transform: translateX(-50%); z-index: 7;
+  background: rgba(255, 46, 136, 0.92); color: #fff; font-weight: 800; font-size: 14px;
+  letter-spacing: 1px; padding: 9px 18px; border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 0 26px rgba(255, 46, 136, 0.8);
+  animation: curse-pulse 0.5s ease-in-out infinite alternate;
+}
+#curse-banner.hidden { display: none; }
+@keyframes curse-pulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.05); } }
+
+/* ---------- Mesin arcade di menu (Aragon #5) ---------- */
+.panel.wide { width: min(920px, 100%); padding: 14px 22px 16px; }
+.panel.wide h1 { font-size: 32px; margin: 2px 0 4px; }
+.panel.wide .tagline { margin-bottom: 8px; }
+.panel.wide .pumpkin { font-size: 30px; }
+.panel.wide .controls { margin: 10px 0 4px; line-height: 1.6; font-size: 12.5px; }
+.panel.wide .board { margin: 8px 0; }
+.panel.wide .board li { padding: 5px 12px; }
+.panel.wide .foot { margin-top: 8px; }
+.machines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 4px; text-align: left; }
+.machine {
+  border: 1px solid var(--panel-border); border-radius: 14px; padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.03); display: flex; flex-direction: column; gap: 6px;
+}
+.machine.playable { border-color: var(--neon-green); box-shadow: 0 0 22px rgba(57, 255, 106, 0.3); }
+.machine.dead { opacity: 0.78; }
+.machine h3 { font-size: 15px; letter-spacing: 0.5px; color: var(--bone); }
+.machine .m-screen {
+  border-radius: 10px; background: #05030a; border: 1px solid var(--panel-border);
+  min-height: 64px; display: grid; place-content: center; text-align: center;
+  font-size: 26px; color: var(--neon-green); text-shadow: 0 0 14px rgba(57, 255, 106, 0.7);
+}
+.machine .m-screen b { font-size: 13px; letter-spacing: 3px; }
+.machine .m-screen.glitch { color: var(--neon-pink); animation: glitch 1.1s steps(3) infinite; }
+@keyframes glitch {
+  0% { transform: translate(0); clip-path: inset(0 0 0 0); }
+  30% { transform: translate(-3px, 1px); clip-path: inset(10% 0 55% 0); }
+  60% { transform: translate(3px, -1px); clip-path: inset(50% 0 8% 0); }
+  100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+}
+.machine .m-screen.off { color: #444; text-shadow: none; filter: grayscale(1); }
+.machine .m-status { font-size: 12px; font-weight: 800; letter-spacing: 1px; }
+.machine .m-status.ok { color: var(--neon-green); }
+.machine .m-status.bad { color: var(--neon-pink); }
+.machine .m-desc { font-size: 12.5px; line-height: 1.45; color: var(--muted); flex: 1; }
+.machine .btn { width: 100%; }
+
+/* Chromatic aberration di judul (Aragon #2) */
+#hud .brand, .panel h1 {
+  text-shadow: 2px 0 rgba(255, 0, 80, 0.45), -2px 0 rgba(0, 255, 255, 0.45), 0 0 18px rgba(57, 255, 106, 0.6);
+}
+.panel h1 span { text-shadow: 2px 0 rgba(255, 0, 80, 0.45), -2px 0 rgba(0, 255, 255, 0.45), 0 0 18px rgba(255, 122, 26, 0.6); }
+
+/* ---------- Responsif tambahan untuk kabinet/mesin ---------- */
+@media (max-width: 768px) {
+  #cabinet { padding: 6px; gap: 6px; }
+  .mq-title { font-size: 17px; letter-spacing: 2px; }
+  .mq-sub { display: none; }
+  .machines { grid-template-columns: 1fr; }
+  #deck .deck-note { display: none; }
+  #curse-banner { font-size: 11px; top: 108px; max-width: 94vw; white-space: normal; text-align: center; }
+}
+@media (max-width: 390px) {
+  .mq-title { font-size: 14px; }
+  .mq-skull { font-size: 15px; }
+  #deck { font-size: 10px; padding: 6px 10px; }
+}

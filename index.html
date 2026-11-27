@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Dead Tech Arcade — Kiroween 2026</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <!-- Kabinet arcade berhantu (Aragon #2): bukan kanvas polos full-screen -->
+  <div id="cabinet">
+    <div id="marquee">
+      <span class="mq-skull">💀</span>
+      <span class="mq-title">DEAD TECH ARCADE</span>
+      <span class="mq-sub">KIROWEEN 2026 · COSTUME CONTEST</span>
+      <span class="mq-skull">🎃</span>
+    </div>
+
+    <div id="screen">
+      <canvas id="scene"></canvas>
+
+      <!-- Overlay CRT (Aragon #2): scanlines + vignette + scanbar + flicker -->
+      <div id="crt" aria-hidden="true">
+        <div class="crt-scanlines"></div>
+        <div class="crt-scanbar"></div>
+        <div class="crt-vignette"></div>
+        <div class="crt-flicker"></div>
+      </div>
+      <div id="flash" aria-hidden="true"></div>
+      <div id="curse-banner" class="hidden"></div>
+
+      <!-- HUD atas -->
+      <header id="hud">
+        <div class="brand">💀 DEAD TECH <span>ARCADE</span></div>
+        <div class="stats">
+          <div class="stat"><label>SKOR</label><b id="hud-score">0</b></div>
+          <div class="stat"><label>LEVEL</label><b id="hud-level">1</b></div>
+          <div class="stat"><label>PANJANG</label><b id="hud-length">3</b></div>
+          <div class="stat"><label>TERBAIK</label><b id="hud-best">0</b></div>
+          <div class="stat fps"><label>FPS</label><b id="hud-fps">—</b></div>
+        </div>
+        <div class="hud-btns">
+          <button id="btn-pause" class="btn small" title="Jeda (P)">⏸ Jeda</button>
+          <button id="btn-mute" class="btn small" title="Suara (M)">🔊 Suara</button>
+          <button id="btn-cam" class="btn small" title="Ganti kamera (C)">🎥 Ikut</button>
+        </div>
+      </header>
+
+      <!-- Overlay menu: pilih mesin arcade (Aragon #5) -->
+      <section id="menu" class="overlay">
+        <div class="panel wide">
+          <div class="pumpkin">🎃</div>
+          <h1>DEAD TECH<br><span>ARCADE</span></h1>
+          <p class="tagline">Tiga mesin. Satu masih hidup. Pilih dengan hati-hati.</p>
+
+          <div class="machines">
+            <article class="machine playable">
+              <div class="m-screen">🐍<br><b>3310</b></div>
+              <h3>3310 Necro-Snake</h3>
+              <p class="m-status ok">● PLAYABLE</p>
+              <p class="m-desc">Nokia 3310 bangkit dari kubur. Makan soul-orb, jangan tabrak pagar &amp; ekormu sendiri.</p>
+              <button id="btn-start" class="btn big">▶ MULAI MAIN</button>
+            </article>
+            <article class="machine dead corrupt">
+              <div class="m-screen glitch">🥚<br><b>???</b></div>
+              <h3>Tamagotchi Pet Sematary</h3>
+              <p class="m-status bad">✖ CORRUPTED — ERR 666</p>
+              <p class="m-desc">Peliharaanmu sudah mati tiga kali. Ia masih lapar.</p>
+              <button class="btn ghost" data-msg="Tamagotchi-nya sudah jadi hantu. Jangan dibangunkan.">👻 COBA SENTUH</button>
+            </article>
+            <article class="machine dead">
+              <div class="m-screen off">💾<br><b>— —</b></div>
+              <h3>Floppy Disk Exorcist</h3>
+              <p class="m-status bad">✖ HARDWARE DEAD</p>
+              <p class="m-desc">Disket 3,5″ terakhir. Setannya keluar duluan.</p>
+              <button class="btn ghost" data-msg="Floppy Disk Exorcist: HARDWARE DEAD. Tidak ada yang bisa diselamatkan.">💾 COBA SENTUH</button>
+            </article>
+          </div>
+
+          <div class="controls">
+            <div><kbd>W A S D</kbd> / <kbd>↑ ← ↓ →</kbd> belok &nbsp;·&nbsp; <kbd>Spasi</kbd> mulai / jeda</div>
+            <div><kbd>P</kbd> jeda &nbsp;·&nbsp; <kbd>M</kbd> suara &nbsp;·&nbsp; <kbd>C</kbd> kamera &nbsp;·&nbsp; <kbd>R</kbd> restart</div>
+            <div>📱 Swipe di layar / pakai D-pad di bawah &nbsp;·&nbsp; 👻 Orb ke-6 itu TERKUTUK: +50 poin, kutukan 3 detik</div>
+          </div>
+          <div class="board">
+            <h2>🏆 LEADERBOARD LOKAL — TOP 5</h2>
+            <ol id="board-menu"></ol>
+          </div>
+          <p class="foot">Kiroween 2026 · Costume Contest · Three.js prosedural + UnrealBloom, tanpa aset eksternal</p>
+        </div>
+      </section>
+
+      <!-- Overlay jeda -->
+      <section id="pause-ov" class="overlay hidden">
+        <div class="panel small">
+          <h1>⏸ JEDA</h1>
+          <p class="tagline">Ularnya lagi istirahat di kuburan.</p>
+          <button id="btn-resume" class="btn big">▶ LANJUT</button>
+          <button id="btn-restart-pause" class="btn ghost">↻ Mulai dari awal</button>
+        </div>
+      </section>
+
+      <!-- Overlay game over -->
+      <section id="over-ov" class="overlay hidden">
+        <div class="panel">
+          <h1 class="dead">💀 GAME OVER</h1>
+          <p class="tagline" id="over-reason">Kamu menabrak dinding kuburan.</p>
+          <div class="final-score">SKOR AKHIR <b id="over-score">0</b></div>
+          <div class="final-sub">Level <span id="over-level">1</span> · Panjang <span id="over-length">3</span> · Orb dimakan <span id="over-orbs">0</span></div>
+          <div class="save-row">
+            <input id="name-input" maxlength="12" placeholder="Namamu, sang penantang…" value="KIROWEEN">
+            <button id="btn-save" class="btn">💾 Simpan skor</button>
+          </div>
+          <div class="board">
+            <h2>🏆 LEADERBOARD LOKAL — TOP 5</h2>
+            <ol id="board-over"></ol>
+          </div>
+          <button id="btn-restart" class="btn big">↻ MAIN LAGI</button>
+        </div>
+      </section>
+
+      <!-- D-pad mobile -->
+      <nav id="dpad" aria-label="Kontrol arah">
+        <button data-dir="up" aria-label="Atas">▲</button>
+        <button data-dir="left" aria-label="Kiri">◀</button>
+        <button data-dir="down" aria-label="Bawah">▼</button>
+        <button data-dir="right" aria-label="Kanan">▶</button>
+      </nav>
+
+      <div id="toast"></div>
+      <div id="err" class="hidden"></div>
+    </div>
+
+    <div id="deck">
+      <span class="coin">🪙 COIN SLOT · 25¢</span>
+      <span class="insert">◉ INSERT COIN ◉</span>
+      <span class="deck-note">1 PLAYER · NO REFUNDS · NO EXORCISMS</span>
+    </div>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
