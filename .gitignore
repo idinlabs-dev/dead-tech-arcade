@@ -1,0 +1,14 @@
+# Build artifacts — NOT pushed (video lives on YouTube, not in git)
+demo-video.mp4
+video/clips/
+video/probe/
+video/slides/
+video/concat.mp4
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+
+# NOTE: .kiro/ is INTENTIONALLY NOT ignored.
+# Kiroween judges must see .kiro/ (specs, steering, hooks) at the repo root.
+# Never add .kiro, *.md under .kiro, or the .kiro folder to this file.
