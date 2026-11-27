@@ -1,0 +1,92 @@
+{
+  "shots": {},
+  "checks": {
+    "boot-menu": {
+      "ok": true,
+      "detail": "game siap di menu"
+    },
+    "menu-visible": {
+      "ok": true,
+      "detail": "overlay menu tampil"
+    },
+    "cabinet-frame": {
+      "ok": true,
+      "detail": "bingkai kabinet + marquee ada"
+    },
+    "crt-overlay": {
+      "ok": true,
+      "detail": "overlay CRT ada"
+    },
+    "seeded-board": {
+      "ok": true,
+      "detail": "leaderboard pre-seed tampil"
+    },
+    "arcade-machines": {
+      "ok": true,
+      "detail": "3 mesin arcade di menu"
+    },
+    "btn-start": {
+      "ok": true,
+      "detail": "state=playing"
+    },
+    "btn-mute": {
+      "ok": true,
+      "detail": "🔊 Suara -> 🔇 Senyap"
+    },
+    "btn-cam": {
+      "ok": true,
+      "detail": "🎥 Ikut -> 🎥 Bebas"
+    },
+    "btn-pause": {
+      "ok": true,
+      "detail": "state=paused"
+    },
+    "btn-resume": {
+      "ok": true,
+      "detail": "state=playing"
+    },
+    "boot-mid": {
+      "ok": true,
+      "detail": "mode tengah permainan siap"
+    },
+    "orb-eaten": {
+      "ok": true,
+      "detail": "{\"state\":\"paused\",\"score\":50,\"length\":8,\"level\":2,\"orbs\":5,\"fps\":2,\"curse\":null,\"orbCursed\":true,\"theme\":\"BLOOD MAGENTA\",\"particles\":0}"
+    },
+    "fps-measured": {
+      "ok": true,
+      "detail": "fps=2 (lihat fpsSmall)"
+    },
+    "cursed-orb-eaten": {
+      "ok": true,
+      "detail": "{\"state\":\"paused\",\"score\":50,\"length\":4,\"level\":1,\"orbs\":1,\"fps\":0,\"curse\":\"shift\",\"orbCursed\":false,\"theme\":\"TOXIC GREEN\",\"particles\":20,\"banner\":true}"
+    },
+    "curse-particles": {
+      "ok": true,
+      "detail": "particles=20"
+    },
+    "curse-banner": {
+      "ok": true,
+      "detail": "banner kutukan tampil"
+    },
+    "level-up-theme": {
+      "ok": true,
+      "detail": "{\"state\":\"paused\",\"score\":120,\"length\":11,\"level\":2,\"orbs\":8,\"fps\":1,\"curse\":null,\"orbCursed\":false,\"theme\":\"BLOOD MAGENTA\",\"particles\":5}"
+    },
+    "game-over": {
+      "ok": true,
+      "detail": "state=over"
+    },
+    "btn-restart": {
+      "ok": true,
+      "detail": "state=playing"
+    },
+    "mobile-dpad": {
+      "ok": true,
+      "detail": "D-pad tampil di 390px"
+    }
+  },
+  "consoleErrors": [],
+  "fps": 2,
+  "fpsSmall": 4
+}
